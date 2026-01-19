@@ -13,8 +13,7 @@ library(stringdist)
 load("data/biometric/biometric.RData")
 
 # Load all necessary other data.
-load("data/districts.RData")
-load("data/states.RData")
+source("R/02/load_states_districts.R")
 
 # Fix the data column in the dataset.
 biometric$date <- dmy(biometric$date)
@@ -68,6 +67,16 @@ biometric <- biometric |>
       .default = district
     )
   )
+
+
+# for (state in states$states) {
+#   data_set <- biometric[biometric$state == state, ]
+#   output_path <- file.path(paste0("temp/data/", state, ".csv"))
+#   write.csv(data_set, output_path, row.names = FALSE)
+# }
+# rm(data_set, output_path, state)
+
+
 
 # 
 # biometric[biometric$district ==sort(unique(biometric[biometric$state == all_states[2],]$district))[!sort(unique(biometric[biometric$state == all_states[2],]$district)) %in% c("Alluri Sitharama Raju","Anakapalli","Ananthapuramu","Annamayya","Bapatla","Chittoor","Dr. B.R. Ambedkar Konaseema","East Godavari","Eluru","Guntur","Kakinada","Krishna","Kurnool","Nandyal","Ntr","Palnadu","Parvathipuram Manyam","Prakasam","Sri Potti Sriramulu Nellore","Sri Sathya Sai","Srikakulam","Tirupati", "Visakhapatnam","Vizianagaram","West Godavari","Y.S.R. Kadapa")],]
